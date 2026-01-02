@@ -1,0 +1,1458 @@
+Analysis & Synthesis report for top
+Thu Dec  4 00:04:04 2025
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|flopr:pcreg
+ 13. Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux2:pcmux
+ 14. Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux2:srcbmux
+ 15. Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux3:resultmux
+ 16. Port Connectivity Checks: "riscvsingle:rvsingle|datapath:dp|adder:pcadd4"
+ 17. Port Connectivity Checks: "riscvsingle:rvsingle|controller:c"
+ 18. Post-Synthesis Netlist Statistics for Top Partition
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+ 21. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Dec  4 00:04:04 2025           ;
+; Quartus Prime Version              ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Revision Name                      ; top                                             ;
+; Top-level Entity Name              ; top                                             ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 3,965                                           ;
+;     Total combinational functions  ; 1,947                                           ;
+;     Dedicated logic registers      ; 2,193                                           ;
+; Total registers                    ; 2193                                            ;
+; Total pins                         ; 71                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES   ;                    ;
+; Top-level entity name                                            ; top                ; top                ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 6           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                     ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                 ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------+---------+
+; top.sv                           ; yes             ; User SystemVerilog HDL File  ; C:/Users/ruich/quartusProject/lab11/top.sv   ;         ;
+; dmem.txt                         ; yes             ; User File                    ; C:/Users/ruich/quartusProject/lab11/dmem.txt ;         ;
+; imem.txt                         ; yes             ; User File                    ; C:/Users/ruich/quartusProject/lab11/imem.txt ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------+---------+
+
+
++-------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                       ;
++---------------------------------------------+---------------------+
+; Resource                                    ; Usage               ;
++---------------------------------------------+---------------------+
+; Estimated Total logic elements              ; 3,965               ;
+;                                             ;                     ;
+; Total combinational functions               ; 1947                ;
+; Logic element usage by number of LUT inputs ;                     ;
+;     -- 4 input functions                    ; 1688                ;
+;     -- 3 input functions                    ; 139                 ;
+;     -- <=2 input functions                  ; 120                 ;
+;                                             ;                     ;
+; Logic elements by mode                      ;                     ;
+;     -- normal mode                          ; 1855                ;
+;     -- arithmetic mode                      ; 92                  ;
+;                                             ;                     ;
+; Total registers                             ; 2193                ;
+;     -- Dedicated logic registers            ; 2193                ;
+;     -- I/O registers                        ; 0                   ;
+;                                             ;                     ;
+; I/O pins                                    ; 71                  ;
+;                                             ;                     ;
+; Embedded Multiplier 9-bit elements          ; 0                   ;
+;                                             ;                     ;
+; Maximum fan-out node                        ; MAX10_CLK1_50~input ;
+; Maximum fan-out                             ; 2193                ;
+; Total fan-out                               ; 14050               ;
+; Average fan-out                             ; 3.28                ;
++---------------------------------------------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                      ;
++------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node   ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                     ; Entity Name ; Library Name ;
++------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------+-------------+--------------+
+; |top                         ; 1947 (73)           ; 2193 (34)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 71   ; 0            ; 0          ; |top                                                    ; top         ; work         ;
+;    |dmem:dmem|               ; 1425 (1425)         ; 2048 (2048)               ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|dmem:dmem                                          ; dmem        ; work         ;
+;    |imem:imem|               ; 24 (24)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|imem:imem                                          ; imem        ; work         ;
+;    |riscvsingle:rvsingle|    ; 425 (0)             ; 111 (0)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle                               ; riscvsingle ; work         ;
+;       |controller:c|         ; 16 (12)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|controller:c                  ; controller  ; work         ;
+;          |maindec:md|        ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|controller:c|maindec:md       ; maindec     ; work         ;
+;       |datapath:dp|          ; 409 (0)             ; 111 (0)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp                   ; datapath    ; work         ;
+;          |adder:pcadd4|      ; 30 (30)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|adder:pcadd4      ; adder       ; work         ;
+;          |adder:pcaddbranch| ; 32 (32)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|adder:pcaddbranch ; adder       ; work         ;
+;          |alu:alu|           ; 65 (65)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|alu:alu           ; alu         ; work         ;
+;          |extend:ext|        ; 9 (9)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|extend:ext        ; extend      ; work         ;
+;          |flopr:pcreg|       ; 0 (0)               ; 32 (32)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|flopr:pcreg       ; flopr       ; work         ;
+;          |mux2:pcmux|        ; 30 (30)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|mux2:pcmux        ; mux2        ; work         ;
+;          |mux2:srcbmux|      ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|mux2:srcbmux      ; mux2        ; work         ;
+;          |mux3:resultmux|    ; 140 (140)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|mux3:resultmux    ; mux3        ; work         ;
+;          |regfile:rf|        ; 101 (101)           ; 79 (79)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|riscvsingle:rvsingle|datapath:dp|regfile:rf        ; regfile     ; work         ;
++------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                ;
++-----------------------------------------------------+---------------------------------------------+
+; Register name                                       ; Reason for Removal                          ;
++-----------------------------------------------------+---------------------------------------------+
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~96   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~97   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~98   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~99   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~100  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~101  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~102  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~103  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~104  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~105  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~106  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~107  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~108  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~109  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~110  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~111  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~112  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~113  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~114  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~115  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~116  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~117  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~118  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~119  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~120  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~121  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~122  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~123  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~124  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~125  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~126  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~127  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~224  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~225  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~226  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~227  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~228  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~229  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~230  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~231  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~232  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~233  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~234  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~235  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~236  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~237  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~238  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~239  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~240  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~241  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~242  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~243  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~244  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~245  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~246  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~247  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~248  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~249  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~250  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~251  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~252  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~253  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~254  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~255  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~256  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~257  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~258  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~259  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~260  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~261  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~262  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~263  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~264  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~265  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~266  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~267  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~268  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~269  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~270  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~271  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~272  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~273  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~274  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~275  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~276  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~277  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~278  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~279  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~280  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~281  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~282  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~283  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~284  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~285  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~286  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~287  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~288  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~289  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~290  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~291  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~292  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~293  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~294  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~295  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~296  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~297  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~298  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~299  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~300  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~301  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~302  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~303  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~304  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~305  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~306  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~307  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~308  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~309  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~310  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~311  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~312  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~313  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~314  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~315  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~316  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~317  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~318  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~319  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~320  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~321  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~322  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~323  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~324  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~325  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~326  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~327  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~328  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~329  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~330  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~331  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~332  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~333  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~334  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~335  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~336  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~337  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~338  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~339  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~340  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~341  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~342  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~343  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~344  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~345  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~346  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~347  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~348  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~349  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~350  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~351  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~352  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~353  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~354  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~355  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~356  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~357  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~358  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~359  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~360  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~361  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~362  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~363  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~364  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~365  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~366  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~367  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~368  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~369  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~370  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~371  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~372  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~373  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~374  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~375  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~376  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~377  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~378  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~379  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~380  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~381  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~382  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~383  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~384  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~385  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~386  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~387  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~388  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~389  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~390  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~391  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~392  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~393  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~394  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~395  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~396  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~397  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~398  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~399  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~400  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~401  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~402  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~403  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~404  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~405  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~406  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~407  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~408  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~409  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~410  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~411  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~412  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~413  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~414  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~415  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~416  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~417  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~418  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~419  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~420  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~421  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~422  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~423  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~424  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~425  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~426  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~427  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~428  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~429  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~430  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~431  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~432  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~433  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~434  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~435  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~436  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~437  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~438  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~439  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~440  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~441  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~442  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~443  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~444  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~445  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~446  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~447  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~448  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~449  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~450  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~451  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~452  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~453  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~454  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~455  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~456  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~457  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~458  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~459  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~460  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~461  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~462  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~463  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~464  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~465  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~466  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~467  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~468  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~469  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~470  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~471  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~472  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~473  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~474  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~475  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~476  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~477  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~478  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~479  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~480  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~481  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~482  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~483  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~484  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~485  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~486  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~487  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~488  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~489  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~490  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~491  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~492  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~493  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~494  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~495  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~496  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~497  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~498  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~499  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~500  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~501  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~502  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~503  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~504  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~505  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~506  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~507  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~508  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~509  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~510  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~511  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~544  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~545  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~546  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~547  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~548  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~549  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~550  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~551  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~552  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~553  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~554  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~555  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~556  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~557  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~558  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~559  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~560  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~561  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~562  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~563  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~564  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~565  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~566  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~567  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~568  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~569  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~570  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~571  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~572  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~573  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~574  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~575  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~608  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~609  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~610  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~611  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~612  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~613  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~614  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~615  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~616  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~617  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~618  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~619  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~620  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~621  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~622  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~623  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~624  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~625  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~626  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~627  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~628  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~629  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~630  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~631  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~632  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~633  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~634  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~635  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~636  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~637  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~638  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~639  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~672  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~673  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~674  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~675  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~676  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~677  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~678  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~679  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~680  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~681  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~682  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~683  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~684  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~685  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~686  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~687  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~688  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~689  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~690  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~691  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~692  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~693  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~694  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~695  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~696  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~697  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~698  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~699  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~700  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~701  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~702  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~703  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~736  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~737  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~738  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~739  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~740  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~741  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~742  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~743  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~744  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~745  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~746  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~747  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~748  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~749  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~750  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~751  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~752  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~753  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~754  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~755  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~756  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~757  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~758  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~759  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~760  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~761  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~762  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~763  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~764  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~765  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~766  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~767  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~768  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~769  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~770  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~771  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~772  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~773  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~774  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~775  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~776  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~777  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~778  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~779  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~780  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~781  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~782  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~783  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~784  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~785  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~786  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~787  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~788  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~789  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~790  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~791  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~792  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~793  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~794  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~795  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~796  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~797  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~798  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~799  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~800  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~801  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~802  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~803  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~804  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~805  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~806  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~807  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~808  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~809  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~810  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~811  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~812  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~813  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~814  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~815  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~816  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~817  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~818  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~819  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~820  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~821  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~822  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~823  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~824  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~825  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~826  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~827  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~828  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~829  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~830  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~831  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~832  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~833  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~834  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~835  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~836  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~837  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~838  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~839  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~840  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~841  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~842  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~843  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~844  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~845  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~846  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~847  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~848  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~849  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~850  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~851  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~852  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~853  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~854  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~855  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~856  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~857  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~858  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~859  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~860  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~861  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~862  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~863  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~864  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~865  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~866  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~867  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~868  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~869  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~870  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~871  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~872  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~873  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~874  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~875  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~876  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~877  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~878  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~879  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~880  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~881  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~882  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~883  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~884  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~885  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~886  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~887  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~888  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~889  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~890  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~891  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~892  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~893  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~894  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~895  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~896  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~897  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~898  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~899  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~900  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~901  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~902  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~903  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~904  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~905  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~906  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~907  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~908  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~909  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~910  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~911  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~912  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~913  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~914  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~915  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~916  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~917  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~918  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~919  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~920  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~921  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~922  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~923  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~924  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~925  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~926  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~927  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~928  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~929  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~930  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~931  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~932  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~933  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~934  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~935  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~936  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~937  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~938  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~939  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~940  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~941  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~942  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~943  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~944  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~945  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~946  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~947  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~948  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~949  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~950  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~951  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~952  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~953  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~954  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~955  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~956  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~957  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~958  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~959  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~960  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~961  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~962  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~963  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~964  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~965  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~966  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~967  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~968  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~969  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~970  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~971  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~972  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~973  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~974  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~975  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~976  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~977  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~978  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~979  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~980  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~981  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~982  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~983  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~984  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~985  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~986  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~987  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~988  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~989  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~990  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~991  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~992  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~993  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~994  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~995  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~996  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~997  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~998  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~999  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1000 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1001 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1002 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1003 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1004 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1005 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1006 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1007 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1008 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1009 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1010 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1011 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1012 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1013 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1014 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1015 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1016 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1017 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1018 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1019 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1020 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1021 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1022 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1023 ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~63   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~62   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~61   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~60   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~59   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~58   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~57   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~56   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~55   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~54   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~53   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~52   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~51   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~50   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~49   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~48   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~47   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~46   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~45   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~44   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~43   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~42   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~41   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~40   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~39   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~38   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~37   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~36   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~34   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~33   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~32   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~35   ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~64   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~0    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~576  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~640  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~512  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~704  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~65   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~1    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~577  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~641  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~513  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~705  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~66   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~2    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~578  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~642  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~514  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~706  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~3    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~67   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~579  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~643  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~515  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~707  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~68   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~4    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~580  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~644  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~516  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~708  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~69   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~5    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~581  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~645  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~517  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~709  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~70   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~6    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~582  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~646  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~518  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~710  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~71   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~7    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~583  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~647  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~519  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~711  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~72   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~8    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~584  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~648  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~520  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~712  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~73   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~9    ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~585  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~649  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~521  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~713  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~74   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~10   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~586  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~650  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~522  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~714  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~75   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~11   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~587  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~651  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~523  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~715  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~76   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~12   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~588  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~652  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~524  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~716  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~77   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~13   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~589  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~653  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~525  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~717  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~78   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~14   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~590  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~654  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~526  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~718  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~79   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~15   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~591  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~655  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~527  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~719  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~80   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~16   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~592  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~656  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~528  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~720  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~81   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~17   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~593  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~657  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~529  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~721  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~82   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~18   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~594  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~658  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~530  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~722  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~83   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~19   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~595  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~659  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~531  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~723  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~84   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~20   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~596  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~660  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~532  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~724  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~85   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~21   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~597  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~661  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~533  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~725  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~86   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~22   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~598  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~662  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~534  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~726  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~87   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~23   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~599  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~663  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~535  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~727  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~88   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~24   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~600  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~664  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~536  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~728  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~89   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~25   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~601  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~665  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~537  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~729  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~90   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~26   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~602  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~666  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~538  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~730  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~91   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~27   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~603  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~667  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~539  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~731  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~92   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~28   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~604  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~668  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~540  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~732  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~93   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~29   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~605  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~669  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~541  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~733  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~94   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~30   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~606  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~670  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~542  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~734  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~95   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~31   ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~607  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~671  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~543  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~735  ; Stuck at GND due to stuck port clock_enable ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~131  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~159  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~158  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~157  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~156  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~155  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~154  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~153  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~152  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~151  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~150  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~149  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~148  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~147  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~146  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~145  ; Lost fanout                                 ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~144  ; Lost fanout                                 ;
+; Total Number of Removed Registers = 945             ;                                             ;
++-----------------------------------------------------+---------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                             ;
++---------------------------------------------------+--------------------------------+----------------------------------------------------+
+; Register name                                     ; Reason for Removal             ; Registers Removed due to This Register             ;
++---------------------------------------------------+--------------------------------+----------------------------------------------------+
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~3  ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~131 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~80 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~144 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~81 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~145 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~82 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~146 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~83 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~147 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~84 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~148 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~85 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~149 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~86 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~150 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~87 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~151 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~88 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~152 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~89 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~153 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~90 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~154 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~91 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~155 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~92 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~156 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~93 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~157 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~94 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~158 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
+; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~95 ; Stuck at GND                   ; riscvsingle:rvsingle|datapath:dp|regfile:rf|rf~159 ;
+;                                                   ; due to stuck port clock_enable ;                                                    ;
++---------------------------------------------------+--------------------------------+----------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2193  ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 32    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2163  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |top|LEDR[9]~reg0                                          ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |top|HEX3HEX0[4]                                           ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |top|HEX5HEX4[5]                                           ;
+; 4:1                ; 22 bits   ; 44 LEs        ; 44 LEs               ; 0 LEs                  ; No         ; |top|riscvsingle:rvsingle|datapath:dp|mux3:resultmux|y[15] ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |top|riscvsingle:rvsingle|datapath:dp|mux3:resultmux|y[3]  ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; No         ; |top|riscvsingle:rvsingle|datapath:dp|alu:alu|condinvb[2]  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|flopr:pcreg ;
++----------------+-------+------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                             ;
++----------------+-------+------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                   ;
++----------------+-------+------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux2:pcmux ;
++----------------+-------+-----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                            ;
++----------------+-------+-----------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                  ;
++----------------+-------+-----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux2:srcbmux ;
++----------------+-------+-------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                              ;
++----------------+-------+-------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                    ;
++----------------+-------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscvsingle:rvsingle|datapath:dp|mux3:resultmux ;
++----------------+-------+---------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                ;
++----------------+-------+---------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                      ;
++----------------+-------+---------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Port Connectivity Checks: "riscvsingle:rvsingle|datapath:dp|adder:pcadd4" ;
++----------+-------+----------+---------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                     ;
++----------+-------+----------+---------------------------------------------+
+; b[31..3] ; Input ; Info     ; Stuck at GND                                ;
+; b[1..0]  ; Input ; Info     ; Stuck at GND                                ;
+; b[2]     ; Input ; Info     ; Stuck at VCC                                ;
++----------+-------+----------+---------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "riscvsingle:rvsingle|controller:c"                                                  ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Jump ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 71                          ;
+; cycloneiii_ff         ; 2193                        ;
+;     CLR               ; 30                          ;
+;     ENA               ; 2161                        ;
+;     ENA CLR           ; 2                           ;
+; cycloneiii_lcell_comb ; 1954                        ;
+;     arith             ; 92                          ;
+;         2 data inputs ; 31                          ;
+;         3 data inputs ; 61                          ;
+;     normal            ; 1862                        ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 70                          ;
+;         2 data inputs ; 25                          ;
+;         3 data inputs ; 78                          ;
+;         4 data inputs ; 1688                        ;
+;                       ;                             ;
+; Max LUT depth         ; 16.40                       ;
+; Average LUT depth     ; 8.93                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Thu Dec  4 00:03:54 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off top -c top
+Info (125069): Default assignment values were changed in the current version of the Quartus Prime software -- changes to default assignments values are contained in file c:/intelfpga_lite/24.1std/quartus/bin64/assignment_defaults.qdf
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
+Info (12021): Found 16 design units, including 16 entities, in source file top.sv
+    Info (12023): Found entity 1: riscvsingle File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 5
+    Info (12023): Found entity 2: controller File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 31
+    Info (12023): Found entity 3: maindec File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 57
+    Info (12023): Found entity 4: aludec File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 83
+    Info (12023): Found entity 5: datapath File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 112
+    Info (12023): Found entity 6: adder File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 147
+    Info (12023): Found entity 7: extend File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 154
+    Info (12023): Found entity 8: flopr File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 183
+    Info (12023): Found entity 9: flopenr File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 197
+    Info (12023): Found entity 10: mux2 File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 211
+    Info (12023): Found entity 11: mux3 File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 222
+    Info (12023): Found entity 12: top File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 232
+    Info (12023): Found entity 13: imem File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 322
+    Info (12023): Found entity 14: dmem File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 336
+    Info (12023): Found entity 15: regfile File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 356
+    Info (12023): Found entity 16: alu File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 373
+Info (12127): Elaborating entity "top" for the top level hierarchy
+Info (12128): Elaborating entity "riscvsingle" for hierarchy "riscvsingle:rvsingle" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 316
+Info (12128): Elaborating entity "controller" for hierarchy "riscvsingle:rvsingle|controller:c" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 20
+Info (12128): Elaborating entity "maindec" for hierarchy "riscvsingle:rvsingle|controller:c|maindec:md" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 45
+Info (12128): Elaborating entity "aludec" for hierarchy "riscvsingle:rvsingle|controller:c|aludec:ad" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 47
+Info (12128): Elaborating entity "datapath" for hierarchy "riscvsingle:rvsingle|datapath:dp" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 27
+Info (12128): Elaborating entity "flopr" for hierarchy "riscvsingle:rvsingle|datapath:dp|flopr:pcreg" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 130
+Info (12128): Elaborating entity "adder" for hierarchy "riscvsingle:rvsingle|datapath:dp|adder:pcadd4" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 131
+Info (12128): Elaborating entity "mux2" for hierarchy "riscvsingle:rvsingle|datapath:dp|mux2:pcmux" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 133
+Info (12128): Elaborating entity "regfile" for hierarchy "riscvsingle:rvsingle|datapath:dp|regfile:rf" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 137
+Info (12128): Elaborating entity "extend" for hierarchy "riscvsingle:rvsingle|datapath:dp|extend:ext" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 138
+Info (12128): Elaborating entity "alu" for hierarchy "riscvsingle:rvsingle|datapath:dp|alu:alu" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 142
+Info (12128): Elaborating entity "mux3" for hierarchy "riscvsingle:rvsingle|datapath:dp|mux3:resultmux" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 143
+Info (12128): Elaborating entity "imem" for hierarchy "imem:imem" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 318
+Warning (10850): Verilog HDL warning at top.sv(330): number of words (33) in memory file does not match the number of elements in the address range [0:63] File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 330
+Warning (10030): Net "RAM.data_a" at top.sv(327) has no driver or initial value, using a default initial value '0' File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 327
+Warning (10030): Net "RAM.waddr_a" at top.sv(327) has no driver or initial value, using a default initial value '0' File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 327
+Warning (10030): Net "RAM.we_a" at top.sv(327) has no driver or initial value, using a default initial value '0' File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 327
+Info (12128): Elaborating entity "dmem" for hierarchy "dmem:dmem" File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 319
+Warning (10850): Verilog HDL warning at top.sv(344): number of words (33) in memory file does not match the number of elements in the address range [0:63] File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 344
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/ruich/quartusProject/lab11/db/top.ram0_imem_37c714.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/ruich/quartusProject/lab11/db/top.ram0_dmem_351e6b.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Info (276014): Found 3 instances of uninferred RAM logic
+    Info (276013): RAM logic "imem:imem|RAM" is uninferred because MIF is not supported for the selected family File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 327
+    Info (276007): RAM logic "riscvsingle:rvsingle|datapath:dp|regfile:rf|rf" is uninferred due to asynchronous read logic File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 363
+    Info (276013): RAM logic "dmem:dmem|RAM" is uninferred because MIF is not supported for the selected family File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 342
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/ruich/quartusProject/lab11/db/top.ram0_imem_37c714.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/ruich/quartusProject/lab11/db/top.ram0_dmem_351e6b.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (12069): Ignored assignment(s) for "KEY[0]" because "KEY" is not a bus or array File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 237
+Warning (12069): Ignored assignment(s) for "KEY[1]" because "KEY" is not a bus or array File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 237
+Warning (12069): Ignored assignment(s) for "KEY[0]" because "KEY" is not a bus or array File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 237
+Warning (12069): Ignored assignment(s) for "KEY[1]" because "KEY" is not a bus or array File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 237
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX0[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+    Warning (13410): Pin "HEX1[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+    Warning (13410): Pin "HEX2[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+    Warning (13410): Pin "HEX3[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+    Warning (13410): Pin "HEX4[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+    Warning (13410): Pin "HEX5[7]" is stuck at VCC File: C:/Users/ruich/quartusProject/lab11/top.sv Line: 239
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 753 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/ruich/quartusProject/lab11/output_files/top.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 4110 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 12 input pins
+    Info (21059): Implemented 59 output pins
+    Info (21061): Implemented 4039 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 21 warnings
+    Info: Peak virtual memory: 4840 megabytes
+    Info: Processing ended: Thu Dec  4 00:04:04 2025
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:20
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/ruich/quartusProject/lab11/output_files/top.map.smsg.
+
+
